@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Профессии будущего</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --bg2: #0d1220;
+    --card: #111827;
+    --border: #1e2d45;
+    --accent: #00c2ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --text: #e8edf5;
+    --muted: #6b7d99;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(8,12,20,.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 18px;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: -.5px;
+  }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 14px; font-weight: 500; letter-spacing: .3px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 40px 80px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,194,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,194,255,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black, transparent);
+  }
+
+  .hero-glow {
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 600px;
+    background: radial-gradient(ellipse, rgba(0,194,255,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; max-width: 900px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,194,255,.08);
+    border: 1px solid rgba(0,194,255,.2);
+    border-radius: 100px;
+    padding: 6px 16px; margin-bottom: 32px;
+    font-size: 13px; color: var(--accent); font-weight: 500;
+    animation: fadeUp .6s ease both;
+  }
+
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; } 50% { opacity:.4; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    animation: fadeUp .6s .1s ease both;
+  }
+
+  h1 .accent { color: var(--accent); }
+  h1 .dim { color: var(--muted); }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 18px; color: var(--muted); max-width: 560px;
+    animation: fadeUp .6s .2s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp .6s .3s ease both;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: all .2s;
+  }
+
+  .btn-primary {
+    background: var(--accent); color: #000;
+  }
+  .btn-primary:hover { background: #33cfff; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    margin-top: 64px;
+    display: flex; gap: 48px; flex-wrap: wrap;
+    animation: fadeUp .6s .4s ease both;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px; font-weight: 800;
+    color: var(--white); letter-spacing: -1px;
+  }
+
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 40px; }
+
+  .section-label {
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800; letter-spacing: -1.5px;
+    line-height: 1.1; margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px; color: var(--muted); max-width: 520px; margin-bottom: 56px;
+  }
+
+  /* ── TRENDS ── */
+  #trends { background: var(--bg2); }
+
+  .trends-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; margin-top: 48px;
+  }
+
+  .trend-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+    transition: border-color .2s, transform .2s;
+  }
+
+  .trend-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+  .trend-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+  }
+
+  .trend-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 10px; color: var(--white);
+  }
+
+  .trend-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── PROFESSIONS ── */
+  #catalog { background: var(--bg); }
+
+  .filter-tabs {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px;
+  }
+
+  .tab-btn {
+    padding: 8px 20px; border-radius: 100px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    transition: all .2s;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--accent); color: #000; border-color: var(--accent);
+  }
+
+  .prof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .prof-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+    cursor: pointer; transition: all .25s;
+    position: relative; overflow: hidden;
+  }
+
+  .prof-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+
+  .prof-card:hover { border-color: rgba(0,194,255,.4); transform: translateY(-4px); }
+  .prof-card:hover::before { transform: scaleX(1); }
+
+  .prof-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+
+  .prof-emoji {
+    font-size: 32px; width: 56px; height: 56px;
+    background: rgba(0,194,255,.08);
+    border: 1px solid rgba(0,194,255,.15);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .prof-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px; font-weight: 700;
+    color: var(--white); margin-bottom: 4px;
+  }
+
+  .prof-tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 100px;
+    letter-spacing: .5px; text-transform: uppercase;
+  }
+
+  .tag-it { background: rgba(0,194,255,.12); color: var(--accent); }
+  .tag-med { background: rgba(16,185,129,.12); color: var(--accent3); }
+  .tag-eco { background: rgba(134,239,172,.1); color: #86efac; }
+  .tag-hum { background: rgba(124,58,237,.12); color: #a78bfa; }
+
+  .prof-desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.6; }
+
+  .prof-footer { display: flex; justify-content: space-between; align-items: center; }
+
+  .prof-salary {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700; color: var(--accent3);
+  }
+
+  .prof-demand {
+    display: flex; gap: 4px; align-items: center;
+  }
+
+  .demand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+
+  .demand-high .demand-dot { background: var(--accent3); }
+  .demand-dot.off { background: var(--border); }
+
+  /* ── QUIZ ── */
+  #quiz { background: var(--bg2); }
+
+  .quiz-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 48px;
+    max-width: 680px;
+  }
+
+  .quiz-progress {
+    display: flex; gap: 6px; margin-bottom: 32px;
+  }
+
+  .quiz-dot {
+    flex: 1; height: 4px; border-radius: 2px;
+    background: var(--border); transition: background .3s;
+  }
+  .quiz-dot.done { background: var(--accent); }
+
+  .quiz-q {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--white); margin-bottom: 8px;
+  }
+
+  .quiz-hint { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+
+  .quiz-opts { display: flex; flex-direction: column; gap: 12px; }
+
+  .quiz-opt {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 20px;
+    color: var(--text); font-family: 'Manrope', sans-serif;
+    font-size: 15px; cursor: pointer; text-align: left;
+    transition: all .2s;
+  }
+
+  .quiz-opt:hover { border-color: var(--accent); color: var(--white); }
+  .quiz-opt.selected { border-color: var(--accent); background: rgba(0,194,255,.08); color: var(--white); }
+
+  .quiz-nav {
+    display: flex; gap: 12px; margin-top: 28px; justify-content: flex-end;
+  }
+
+  .quiz-result {
+    display: none; text-align: center; padding: 20px 0;
+  }
+
+  .result-emoji { font-size: 64px; margin-bottom: 16px; }
+
+  .result-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px; font-weight: 800;
+    color: var(--accent); margin-bottom: 12px;
+  }
+
+  .result-desc { color: var(--muted); font-size: 16px; max-width: 480px; margin: 0 auto 28px; }
+
+  /* ── SOURCES ── */
+  #sources { background: var(--bg); }
+
+  .sources-list { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+
+  .source-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 24px;
+    display: flex; align-items: flex-start; gap: 16px;
+    transition: border-color .2s;
+  }
+
+  .source-item:hover { border-color: rgba(0,194,255,.3); }
+
+  .source-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    min-width: 24px; margin-top: 2px;
+  }
+
+  .source-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .source-text strong { color: var(--text); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+
+  .footer-author {
+    font-size: 14px; color: var(--muted);
+  }
+  .footer-author strong { color: var(--text); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── HIDDEN ── */
+  .hidden { display: none !important; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 20px; }
+    section { padding: 72px 20px; }
+    #hero { padding: 100px 20px 60px; }
+    .hero-stats { gap: 28px; }
+    footer { padding: 24px 20px; }
+    .quiz-box { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">ПРОФЕССИИ<span style="color:var(--muted)">.</span>БУДУЩЕГО</a>
+  <ul class="nav-links">
+    <li><a href="#trends">Тенденции</a></li>
+    <li><a href="#catalog">Каталог</a></li>
+    <li><a href="#quiz">Тест</a></li>
+    <li><a href="#sources">Источники</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Исследовательский проект · 10 класс · 2026</div>
+    <h1>
+      Что выбрать<br>
+      <span class="accent">после школы?</span>
+    </h1>
+    <p class="hero-sub">
+      Профессии, которые будут определять рынок труда через 10–20 лет. Исследование на основе анкетирования и анализа мировых прогнозов.
+    </p>
+    <div class="hero-cta">
+      <a href="#catalog" class="btn btn-primary">Смотреть каталог →</a>
+      <a href="#quiz" class="btn btn-ghost">Пройти тест</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">97<span>М</span></div>
+        <div class="stat-label">новых профессий к 2025 г.<br>(WEF, 2023)</div>
+      </div>
+      <div>
+        <div class="stat-num">85<span>%</span></div>
+        <div class="stat-label">учащихся хотят<br>информационный ресурс</div>
+      </div>
+      <div>
+        <div class="stat-num">30<span>+</span></div>
+        <div class="stat-label">профессий будущего<br>в каталоге</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDS -->
+<section id="trends">
+  <div class="section-label">Тенденции рынка труда</div>
+  <h2>Почему всё меняется</h2>
+  <p class="section-sub">Четыре силы, которые трансформируют мир профессий прямо сейчас</p>
+
+  <div class="trends-grid">
+    <div class="trend-card reveal">
+      <div class="trend-icon" style="background:rgba(0,194,255,.1)">🤖</div>
+      <h3>Автоматизация</h3>
+      <p>К 2025 году машины вытеснят ~85 млн рабочих мест, но одновременно создадут 97 млн новых. Рутинные задачи уходят к алгоритмам — побеждает тот, кто умеет думать.</p>
+    </div>
+    <div class="trend-card reveal" style="transition-delay:.08s">
+      <div class="trend-icon" style="background:rgba(124,58,237,.1)">🧠</div>
+      <h3>Искусственный интеллект</h3>
+      <p>ИИ уже ставит диагнозы, переводит тексты и пишет код. Это не угроза, а новый инструмент — специалисты, умеющие с ним работать, ценятся вдвое дороже.</p>
+    </div>
+    <div class="trend-card reveal" style="transition-delay:.16s">
+      <div class="trend-icon" style="background:rgba(16,185,129,.1)">🌍</div>
+      <h3>Глобализация труда</h3>
+      <p>Удалённая работа стёрла границы: теперь ты конкурируешь с миром и работаешь для мира. Знание языков и цифровые навыки — новая валюта.</p>
+    </div>
+    <div class="trend-card reveal" style="transition-delay:.24s">
+      <div class="trend-icon" style="background:rgba(251,191,36,.1)">♻️</div>
+      <h3>Зелёная экономика</h3>
+      <p>К 2030 году появится 24 млн рабочих мест в сфере возобновляемой энергетики, экологии и устойчивого развития. Планета нуждается в новых специалистах.</p>
+    </div>
+    <div class="trend-card reveal" style="transition-delay:.32s">
+      <div class="trend-icon" style="background:rgba(239,68,68,.1)">💡</div>
+      <h3>Soft skills важнее диплома</h3>
+      <p>Критическое мышление, эмпатия, адаптивность — то, чему не учат роботов. HR-менеджеры крупных компаний называют их приоритетом №1 при найме.</p>
+    </div>
+    <div class="trend-card reveal" style="transition-delay:.4s">
+      <div class="trend-icon" style="background:rgba(96,165,250,.1)">📚</div>
+      <h3>Непрерывное обучение</h3>
+      <p>Средний срок «жизни» профессиональных навыков сократился до 5 лет. Побеждает тот, кто учится быстро, а не тот, у кого самый толстый диплом.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+  <div class="section-label">Каталог профессий</div>
+  <h2>Выбери своё направление</h2>
+  <p class="section-sub">Самые перспективные специальности ближайших 15 лет</p>
+
+  <div class="filter-tabs">
+    <button class="tab-btn active" data-filter="all">Все</button>
+    <button class="tab-btn" data-filter="it">IT и ИИ</button>
+    <button class="tab-btn" data-filter="med">Медицина</button>
+    <button class="tab-btn" data-filter="eco">Экология</button>
+    <button class="tab-btn" data-filter="hum">Гуманитарные</button>
+  </div>
+
+  <div class="prof-grid" id="profGrid"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="section-label">Интерактивный тест</div>
+  <h2>Какая профессия подойдёт тебе?</h2>
+  <p class="section-sub">8 вопросов — и ты узнаешь, куда двигаться дальше</p>
+
+  <div class="quiz-box">
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div id="quizContent"></div>
+    <div class="quiz-result" id="quizResult">
+      <div class="result-emoji" id="resultEmoji"></div>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-desc" id="resultDesc"></div>
+      <button class="btn btn-ghost" onclick="restartQuiz()">Пройти заново</button>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <div class="section-label">Список источников</div>
+  <h2>Использованные материалы</h2>
+  <p class="section-sub">Научная и аналитическая база проекта</p>
+
+  <div class="sources-list">
+    <div class="source-item reveal">
+      <div class="source-num">1</div>
+      <div class="source-text"><strong>Агентство стратегических инициатив.</strong> Атлас новых профессий 3.0. — М.: Олимп-Бизнес, 2021. — 456 с.</div>
+    </div>
+    <div class="source-item reveal" style="transition-delay:.05s">
+      <div class="source-num">2</div>
+      <div class="source-text"><strong>Всемирный экономический форум.</strong> The Future of Jobs Report 2023. — Женева: WEF, 2023. — 303 с.</div>
+    </div>
+    <div class="source-item reveal" style="transition-delay:.1s">
+      <div class="source-num">3</div>
+      <div class="source-text"><strong>McKinsey Global Institute.</strong> Jobs Lost, Jobs Gained: What the Future of Work Will Mean for Jobs, Skills, and Wages. — New York: McKinsey & Company, 2022.</div>
+    </div>
+    <div class="source-item reveal" style="transition-delay:.15s">
+      <div class="source-num">4</div>
+      <div class="source-text"><strong>Министерство труда и социальной защиты РФ.</strong> Прогноз баланса трудовых ресурсов на 2024–2026 годы. — URL: https://mintrud.gov.ru</div>
+    </div>
+    <div class="source-item reveal" style="transition-delay:.2s">
+      <div class="source-num">5</div>
+      <div class="source-text"><strong>Карьера.ру.</strong> Рейтинг востребованных профессий 2024 года. — URL: https://www.career.ru</div>
+    </div>
+    <div class="source-item reveal" style="transition-delay:.25s">
+      <div class="source-num">6</div>
+      <div class="source-text"><strong>Резапкина Г.В.</strong> Отбор в профильные классы. — М.: Генезис, 2019. — 192 с.</div>
+    </div>
+    <div class="source-item reveal" style="transition-delay:.3s">
+      <div class="source-num">7</div>
+      <div class="source-text"><strong>Сколтех.</strong> Технологии и профессии будущего. — URL: https://www.skoltech.ru</div>
+    </div>
+    <div class="source-item reveal" style="transition-delay:.35s">
+      <div class="source-num">8</div>
+      <div class="source-text"><strong>HeadHunter.</strong> Исследование рынка IT-специальностей в России в 2024 году. — URL: https://hh.ru</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-author">
+    Проект выполнил: <strong>Греченко Владимир, ученик 10Б класса.</strong> · Руководитель: <strong>Михнюк Вероника Денисовна, учитель информатики.</strong>
+  </div>
+  <div style="font-size:13px;color:var(--muted)">Краснодар, 2026</div>
+</footer>
+
+<script>
+const profs = [
+  { emoji:'🤖', title:'Разработчик ИИ', tag:'it', tagLabel:'IT и ИИ', tagClass:'tag-it', desc:'Создаёт нейронные сети, обучает модели машинного обучения, проектирует алгоритмы. Самая быстрорастущая специальность десятилетия.', salary:'200–400 т₽/мес', demand:5 },
+  { emoji:'🔐', title:'Специалист по кибербезопасности', tag:'it', tagLabel:'IT и ИИ', tagClass:'tag-it', desc:'Защищает данные компаний и людей от взломов. Спрос растёт на 30% ежегодно — хакеров становится больше.', salary:'180–350 т₽/мес', demand:5 },
+  { emoji:'📊', title:'Аналитик данных (Data Scientist)', tag:'it', tagLabel:'IT и ИИ', tagClass:'tag-it', desc:'Находит скрытые закономерности в огромных массивах данных. «Сексуальная профессия 21 века» по версии Harvard Business Review.', salary:'150–300 т₽/мес', demand:5 },
+  { emoji:'☁️', title:'Архитектор облачных решений', tag:'it', tagLabel:'IT и ИИ', tagClass:'tag-it', desc:'Проектирует IT-инфраструктуру в облаке (AWS, Google Cloud). Без него не работает ни один крупный сервис.', salary:'250–500 т₽/мес', demand:4 },
+  { emoji:'🥽', title:'Разработчик AR/VR', tag:'it', tagLabel:'IT и ИИ', tagClass:'tag-it', desc:'Создаёт дополненную и виртуальную реальность для образования, медицины, развлечений и промышленности.', salary:'130–280 т₽/мес', demand:4 },
+  { emoji:'🧬', title:'Биоинформатик', tag:'med', tagLabel:'Медицина', tagClass:'tag-med', desc:'На пересечении биологии и IT: анализирует геномы, разрабатывает персонализированные методы лечения.', salary:'120–250 т₽/мес', demand:5 },
+  { emoji:'🏥', title:'Телемедицинский консультант', tag:'med', tagLabel:'Медицина', tagClass:'tag-med', desc:'Оказывает медицинскую помощь дистанционно. Пандемия навсегда изменила подход к медицине.', salary:'80–180 т₽/мес', demand:4 },
+  { emoji:'🦾', title:'Разработчик медицинских роботов', tag:'med', tagLabel:'Медицина', tagClass:'tag-med', desc:'Проектирует роботизированные хирургические системы и протезы нового поколения, управляемые силой мысли.', salary:'200–400 т₽/мес', demand:4 },
+  { emoji:'🧪', title:'Специалист по геномной медицине', tag:'med', tagLabel:'Медицина', tagClass:'tag-med', desc:'Разрабатывает персональные лекарства на основе ДНК пациента. Медицина становится точной наукой.', salary:'150–320 т₽/мес', demand:5 },
+  { emoji:'⚡', title:'Инженер по возобновляемой энергетике', tag:'eco', tagLabel:'Экология', tagClass:'tag-eco', desc:'Проектирует солнечные станции, ветропарки и системы хранения энергии. 24 млн новых рабочих мест к 2030 г.', salary:'100–220 т₽/мес', demand:5 },
+  { emoji:'🌿', title:'Экоаналитик', tag:'eco', tagLabel:'Экология', tagClass:'tag-eco', desc:'Оценивает экологический ущерб, разрабатывает стратегии снижения углеродного следа компаний.', salary:'80–180 т₽/мес', demand:4 },
+  { emoji:'🏗️', title:'Архитектор энергоэффективных зданий', tag:'eco', tagLabel:'Экология', tagClass:'tag-eco', desc:'Проектирует здания, которые сами производят энергию. Новые строительные нормы делают эту профессию обязательной.', salary:'120–260 т₽/мес', demand:4 },
+  { emoji:'🗑️', title:'Специалист по переработке отходов', tag:'eco', tagLabel:'Экология', tagClass:'tag-eco', desc:'Разрабатывает технологии переработки и управляет замкнутыми производственными циклами.', salary:'70–150 т₽/мес', demand:3 },
+  { emoji:'🎓', title:'Онлайн-педагог нового формата', tag:'hum', tagLabel:'Гуманитарные', tagClass:'tag-hum', desc:'Создаёт образовательный контент с использованием ИИ, нейронаук и игровых механик. EdTech — рынок $400 млрд.', salary:'80–200 т₽/мес', demand:4 },
+  { emoji:'⚖️', title:'Специалист по этике ИИ', tag:'hum', tagLabel:'Гуманитарные', tagClass:'tag-hum', desc:'Следит, чтобы алгоритмы не дискриминировали людей. Новая профессия с огромным спросом в крупнейших tech-компаниях.', salary:'150–300 т₽/мес', demand:5 },
+  { emoji:'🌐', title:'Цифровой лингвист', tag:'hum', tagLabel:'Гуманитарные', tagClass:'tag-hum', desc:'Учит нейросети понимать человеческий язык, работает с голосовыми ассистентами и системами перевода.', salary:'120–240 т₽/мес', demand:4 },
+];
+
+function renderProfs(filter) {
+  const grid = document.getElementById('profGrid');
+  const filtered = filter === 'all' ? profs : profs.filter(p => p.tag === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="prof-card">
+      <div class="prof-header">
+        <div class="prof-emoji">${p.emoji}</div>
+        <div>
+          <h3>${p.title}</h3>
+          <span class="prof-tag ${p.tagClass}">${p.tagLabel}</span>
+        </div>
+      </div>
+      <p class="prof-desc">${p.desc}</p>
+      <div class="prof-footer">
+        <div class="prof-salary">${p.salary}</div>
+        <div class="prof-demand demand-high">
+          ${[1,2,3,4,5].map(i=>`<div class="demand-dot${i<=p.demand?'':' off'}"></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProfs(btn.dataset.filter);
+  });
+});
+
+renderProfs('all');
+
+const questions = [
+  {
+    q: 'Что тебя больше всего интересует?',
+    opts: ['Компьютеры и технологии', 'Люди и их здоровье', 'Природа и окружающая среда', 'Общество, культура, язык'],
+    scores: ['it','med','eco','hum']
+  },
+  {
+    q: 'Какой тип задач тебе ближе?',
+    opts: ['Решение логических и математических задач', 'Помощь людям, уход и поддержка', 'Работа с природными процессами', 'Творчество, анализ, коммуникация'],
+    scores: ['it','med','eco','hum']
+  },
+  {
+    q: 'Как ты относишься к работе с данными и цифрами?',
+    opts: ['Обожаю — чем больше данных, тем лучше', 'Нейтрально, готов(а) если нужно', 'Предпочитаю живую природу', 'Лучше буду работать со словами и идеями'],
+    scores: ['it','it','eco','hum']
+  },
+  {
+    q: 'Насколько важна для тебя работа с людьми напрямую?',
+    opts: ['Предпочту работу за компьютером', 'Очень важно — хочу помогать людям', 'Важно, но лучше работать на природе', 'Обожаю общение и работу в команде'],
+    scores: ['it','med','eco','hum']
+  },
+  {
+    q: 'Выбери, что тебя больше вдохновляет:',
+    opts: ['Нейросети и искусственный интеллект', 'Лекарство от неизлечимой болезни', 'Чистая энергия без выбросов', 'Книга, которая меняет мировоззрение'],
+    scores: ['it','med','eco','hum']
+  },
+  {
+    q: 'Как ты предпочитаешь работать?',
+    opts: ['Самостоятельно, погружённый(ая) в задачу', 'В команде врачей и учёных', 'На улице, в лаборатории, в полевых условиях', 'В офисе, за текстами и проектами'],
+    scores: ['it','med','eco','hum']
+  },
+  {
+    q: 'Что бы ты выбрал(а) изучить дополнительно?',
+    opts: ['Программирование и математику', 'Биологию и химию', 'Экологию и физику', 'Историю, философию и языки'],
+    scores: ['it','med','eco','hum']
+  },
+  {
+    q: 'Через 15 лет ты видишь себя:',
+    opts: ['Создающим(ей) технологии будущего', 'Спасающим(ей) жизни', 'Восстанавливающим(ей) планету', 'Влияющим(ей) на умы и культуру'],
+    scores: ['it','med','eco','hum']
+  },
+];
+
+const results = {
+  it:  { emoji:'💻', title:'IT и Искусственный интеллект', desc:'Твой путь — в мире технологий! Разработка ИИ, кибербезопасность, анализ данных — эти профессии созданы для тебя. Начни с программирования: Python или JavaScript откроют тебе двери в лучшие IT-компании мира.' },
+  med: { emoji:'🧬', title:'Медицина и биотехнологии', desc:'Ты хочешь помогать людям и менять медицину. Биоинформатика, генетика, телемедицина — это профессии, где ты сможешь реально изменить жизни миллионов. Углубись в биологию и химию.' },
+  eco: { emoji:'🌱', title:'Экология и зелёная энергетика', desc:'Планета нуждается в таких, как ты! Возобновляемая энергетика, экоаналитика, устойчивое развитие — это не только важно, но и очень перспективно. К 2030 году 24 млн новых рабочих мест ждут именно тебя.' },
+  hum: { emoji:'🎓', title:'Гуманитарные профессии будущего', desc:'Твоё место — на стыке человека и технологий. Этика ИИ, цифровая лингвистика, онлайн-образование — гуманитарии с пониманием технологий сегодня буквально на вес золота.' },
+};
+
+let scores = { it:0, med:0, eco:0, hum:0 };
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+function renderQuiz() {
+  const progress = document.getElementById('quizProgress');
+  progress.innerHTML = questions.map((_, i) => `<div class="quiz-dot${i < current ? ' done' : ''}"></div>`).join('');
+
+  const content = document.getElementById('quizContent');
+  const q = questions[current];
+  content.innerHTML = `
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-hint">Вопрос ${current+1} из ${questions.length}</div>
+    <div class="quiz-opts">
+      ${q.opts.map((opt, i) => `
+        <button class="quiz-opt${answers[current]===i?' selected':''}" onclick="selectOpt(${i})">${opt}</button>
+      `).join('')}
+    </div>
+    <div class="quiz-nav">
+      ${current > 0 ? `<button class="btn btn-ghost" onclick="prevQ()">← Назад</button>` : ''}
+      <button class="btn btn-primary" onclick="nextQ()" ${answers[current]===null?'disabled style="opacity:.4;cursor:not-allowed"':''}>
+        ${current === questions.length-1 ? 'Узнать результат →' : 'Далее →'}
+      </button>
+    </div>
+  `;
+}
+
+function selectOpt(i) {
+  answers[current] = i;
+  renderQuiz();
+}
+
+function nextQ() {
+  if (answers[current] === null) return;
+  if (current < questions.length - 1) {
+    current++;
+    renderQuiz();
+  } else {
+    showResult();
+  }
+}
+
+function prevQ() {
+  if (current > 0) { current--; renderQuiz(); }
+}
+
+function showResult() {
+  scores = { it:0, med:0, eco:0, hum:0 };
+  answers.forEach((ans, qi) => {
+    if (ans !== null) scores[questions[qi].scores[ans]]++;
+  });
+  const winner = Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+  const r = results[winner];
+  document.getElementById('quizContent').style.display = 'none';
+  document.getElementById('quizProgress').innerHTML = questions.map(()=>`<div class="quiz-dot done"></div>`).join('');
+  const res = document.getElementById('quizResult');
+  res.style.display = 'block';
+  document.getElementById('resultEmoji').textContent = r.emoji;
+  document.getElementById('resultTitle').textContent = r.title;
+  document.getElementById('resultDesc').textContent = r.desc;
+}
+
+function restartQuiz() {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizContent').style.display = 'block';
+  renderQuiz();
+}
+
+renderQuiz();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
